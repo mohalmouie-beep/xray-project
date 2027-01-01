@@ -1,0 +1,16 @@
+:root { color-scheme: dark; --bg: #11151b; --panel: #181e27; --line: #2a3340; --text: #e4e9f0; --dim: #93a0b1; --accent: #7fb2ff; }
+* { box-sizing: border-box } html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; overflow: hidden }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none }
+#panel { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; background: var(--panel); border-right: 1px solid var(--line); overflow: auto; padding: 16px }
+body.clean #panel, body.clean #credit, body.clean #label { display: none }
+h1 { font-size: 16px; margin: 0 0 12px } .row { display: flex; align-items: center; gap: 8px; padding: 3px 0 }
+.seg { display: flex; gap: 6px; margin-bottom: 14px } .seg button { flex: 1 }
+button { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 6px 8px; font: inherit; cursor: pointer }
+button[aria-pressed=true] { border-color: var(--accent); color: var(--accent) } button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+input[type=search] { width: 100%; padding: 8px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: inherit; margin-bottom: 10px }
+input[type=range] { width: 76px; margin-left: auto; accent-color: var(--accent) } input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px }
+details { border-top: 1px solid var(--line); padding: 6px 0 } summary { cursor: pointer; display: flex; align-items: center; gap: 8px }
+.group { color: var(--dim); margin: 8px 0 2px } .part { padding-left: 6px } .part span { flex: 1 } .part button { padding: 1px 7px; font-size: 12px }
+#label { position: fixed; pointer-events: none; transform: translate(14px, -50%); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px } #label small { color: var(--dim); display: block }
+#credit { position: fixed; right: 12px; bottom: 8px; margin: 0; font-size: 11px; color: var(--dim); max-width: 46vw; text-align: right }
+@media (max-width: 640px) { #panel { top: auto; width: 100%; height: 42vh; border-right: 0; border-top: 1px solid var(--line) } #credit { bottom: auto; top: 6px } }
