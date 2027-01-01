@@ -8,7 +8,7 @@ for p in P: lut[p["index"]] = [int(p["colour"][i:i + 2], 16) for i in (1, 3, 5)]
 ix = lambda a, mm: int(round((mm - o[a]) / h))
 # viewed from the front / from below (radiology: patient's left on the viewer's right) / from the left side
 cuts = [("Coronal through the eyes", lambda v: v[ix(2, 80), ::-1, :]), ("Coronal, middle", lambda v: v[ix(2, 12), ::-1, :]), ("Axial, eye level", lambda v: v[::-1, ix(1, -2), :]), ("Sagittal, near midline", lambda v: v[::-1, ::-1, ix(0, 3)].T)]
-rows = [("MRI: Additional Head Images", "mri_t2"), ("CT option A: Visible Human Male", "ct_vhm"), ("CT option B: same head as the MRI", "ct_ratiu"), ("Anatomy (from the 3D model)", "labels")]
+rows = [("MRI: Additional Head Images", "mri_t2"), ("CT: Visible Human Male", "ct_vhm"), ("Anatomy (from the 3D model)", "labels")]
 K = 1.6; W = [int(f(V["ct_vhm"]).shape[1] * K) for _, f in cuts]; H = int(n[1] * K) + 8; S = Image.new("RGB", (sum(W) + 40, len(rows) * (H + 34) + 30), (12, 15, 20)); d = ImageDraw.Draw(S)
 for r, (t, k) in enumerate(rows):
     y = 30 + r * (H + 34); d.text((8, y + 4), t, fill="white", font_size=22); x = 0

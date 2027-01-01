@@ -33,27 +33,6 @@
     ]
    ]
   },
-  "ct_ratiu": {
-   "file": "ct_ratiu.bin.gz",
-   "type": "uint8",
-   "label": "Reference scan: CT",
-   "source": "Additional Head Images (P. Ratiu)",
-   "credit": "Courtesy of the U.S. National Library of Medicine",
-   "hu_knots": [
-    [
-     -1000,
-     -200,
-     200,
-     2000
-    ],
-    [
-     0,
-     40,
-     150,
-     255
-    ]
-   ]
-  },
   "mri_t2": {
    "file": "mri_t2.bin.gz",
    "type": "uint8",

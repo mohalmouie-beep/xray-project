@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { loadAnatomy } from './anatomy.js';
+import { createXray } from './xray.js';
 import { t } from './strings.js';
 const $ = (s) => document.querySelector(s), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const q = new URLSearchParams(location.search), canvas = $('#c'), panel = $('#panel');
@@ -13,8 +14,8 @@ scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnviron
 const key = new THREE.DirectionalLight(0xfff1e0, 2.2); key.position.set(150, 250, 400); const rim = new THREE.DirectionalLight(0x8fb8ff, 1.6); rim.position.set(-250, 120, -300); scene.add(key, rim);
 const camera = new THREE.PerspectiveCamera(28, 1, 5, 5000), controls = new OrbitControls(camera, canvas); controls.enableDamping = true;
 const A = await loadAnatomy(import.meta.env.BASE_URL), P = A.data.parts; scene.add(A.root);
-$('#credit').textContent = A.data.credit;
-const state = { region: q.get('region') || 'head', on: new Set((q.get('on') || 'skeleton').split(',')), op: {}, hidden: new Set(), solo: null };
+const xray = createXray(renderer, A); $('#credit').textContent = A.data.credit;
+const state = { region: q.get('region') || 'head', on: new Set((q.get('on') || 'skeleton').split(',')), look: q.get('look') || 'solid', strength: +(q.get('strength') || 1), op: {}, hidden: new Set(), solo: null };
 for (const o of (q.get('op') || '').split(',').filter(Boolean)) state.op[o.split(':')[0]] = +o.split(':')[1];
 if (q.has('solo')) state.solo = P.findIndex((p) => p.name.toLowerCase() === q.get('solo').toLowerCase() && p.region === state.region);
 const view = { head: [0, -5, 640], hand_left: [0, -55, 560], hand_right: [0, -55, 560] };
@@ -22,6 +23,7 @@ function frame() { const [x, y, d] = view[state.region], a = (+q.get('az') || 0)
 function apply() {
   P.forEach((p, i) => { const vis = p.region === state.region && (state.solo !== null ? state.solo === i : state.on.has(p.system) && !state.hidden.has(i));
     A.setOpacity(i, vis ? (state.op[p.system] ?? 1) * (p.tissue === 'transparent' ? 0.1 : 1) : 0); });
+  A.setLook(state.look === 'xray'); A.xray.strength.value = state.strength;
   for (const g of Object.values(A.meshes)) g.visible = g.userData.region === state.region;
 }
 function build() {
@@ -29,8 +31,11 @@ function build() {
   panel.replaceChildren(el('h1', { textContent: t.title }));
   const seg = el('div', { className: 'seg' });
   for (const r in t.regions) { const b = el('button', { textContent: t.regions[r], onclick: () => { state.region = r; state.solo = null; frame(); apply(); build(); } }); b.setAttribute('aria-pressed', r === state.region); seg.append(b); }
+  const looks = el('div', { className: 'seg' }); panel.append(seg, looks);
+  for (const k in t.looks) { const b = el('button', { textContent: t.looks[k], onclick: () => { state.look = k; apply(); build(); } }); b.setAttribute('aria-pressed', k === state.look); looks.append(b); }
+  if (state.look === 'xray') { const s = el('input', { type: 'range', min: 0.2, max: 3, step: 0.1, value: state.strength, oninput: () => { state.strength = +s.value; apply(); } }); panel.append(el('label', { className: 'row strength' }, t.strength, s)); }
   const box = el('input', { type: 'search', placeholder: t.search, value: term }), list = el('div'); box.setAttribute('aria-label', t.search); box.oninput = () => fill();
-  panel.append(seg, box); if (state.solo !== null || state.hidden.size) panel.append(el('button', { textContent: t.all, onclick: () => { state.solo = null; state.hidden.clear(); apply(); build(); } })); panel.append(list);
+  panel.append(box); if (state.solo !== null || state.hidden.size) panel.append(el('button', { textContent: t.all, onclick: () => { state.solo = null; state.hidden.clear(); apply(); build(); } })); panel.append(list);
   const partRow = (p, i) => { const c = el('input', { type: 'checkbox', checked: !state.hidden.has(i), onchange: () => { state.hidden[c.checked ? 'delete' : 'add'](i); state.on.add(p.system); apply(); build(); } }); c.setAttribute('aria-label', p.name);
     const s = el('button', { textContent: t.solo, onclick: () => { state.solo = state.solo === i ? null : i; apply(); build(); } }); s.setAttribute('aria-pressed', state.solo === i);
     const r = el('div', { className: 'row part' }, c, el('span', { textContent: p.name }), s); r.onmouseenter = () => (A.hover.value = i); r.onmouseleave = () => (A.hover.value = -1); return r; };
@@ -49,4 +54,4 @@ function build() {
 addEventListener('keydown', (e) => { if (e.target.type === 'search') return; const s = Object.keys(t.systems)[+e.key - 1]; if (s) { state.on[state.on.has(s) ? 'delete' : 'add'](s); state.solo = null; apply(); build(); } if (e.key.toLowerCase() === 'h') document.body.classList.toggle('clean'); });
 function size() { const w = innerWidth, h = innerHeight, side = document.body.classList.contains('clean') || w <= 640 ? 0 : 300; renderer.setSize(w, h, false); camera.aspect = w / h; if (side) camera.setViewOffset(w, h, -side / 2, 0, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
 addEventListener('resize', size); size(); frame(); apply(); build();
-renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); window.__ready = true; });
+renderer.setAnimationLoop(() => { controls.update(); if (state.look === 'xray') xray.render(scene, camera, camera.position.distanceTo(controls.target)); else renderer.render(scene, camera); window.__ready = true; });

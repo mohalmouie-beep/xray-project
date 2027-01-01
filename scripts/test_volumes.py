@@ -18,7 +18,7 @@ for side, s in (("left", 1), ("right", -1)):
     k = tuple(np.round((c - o) / h).astype(int)[::-1]); ok(f"label at {side} eye centre is the vitreous body", L[k] == e["index"])
     b = V["mri_t2"][k[0] - 14:k[0] + 15, k[1] - 14:k[1] + 15, k[2] - 14:k[2] + 15]; q = np.argwhere(b > .75 * b.max()).mean(0) - 14; ok(f"MRI bright {side} eye is {np.linalg.norm(q) * h:.1f} mm from the model eye", np.linalg.norm(q) * h < 4)
 bone = np.isin(L, [p["index"] for p in P if p["group"] == "Skull" and "andible" not in p["name"] and "yoid" not in p["name"]]); top = slice(int((30 - o[1]) / h), None)
-for k in ("ct_vhm", "ct_ratiu"):
+for k in ("ct_vhm",):
     a = V[k][:, top] > 153; b = bone[:, top]; fill = lambda m: np.stack([ni.binary_fill_holes(ni.binary_closing(x, iterations=4)) for x in np.swapaxes(m, 0, 1)], 1); e = lambda m: m & ~ni.binary_erosion(m)
     d = ni.distance_transform_edt(~e(fill(a)))[e(fill(b))] * h; ok(f"{k}: braincase surface to model, median {np.median(d):.1f} mm, 95% within {np.percentile(d, 95):.1f} mm", np.median(d) < 1.5 and np.percentile(d, 95) < 4)
 raise SystemExit(f"{len(bad)} failed" if bad else 0)

@@ -9,5 +9,5 @@ cp data/fit/*_affine.tfm data/fit/ratiu_t2_to_ct.tfm work/   # saved overall fit
 python3 scripts/align_head.py vhm_ct --reuse-affine
 python3 scripts/align_head.py ratiu_ct --reuse-affine
 python3 scripts/align_mri.py --chain-only
-python3 scripts/export_volumes.py labels ct_vhm ct_ratiu mri_t2 index
+python3 scripts/export_volumes.py labels ct_vhm mri_t2 index
 python3 scripts/test_volumes.py
