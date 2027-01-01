@@ -14,4 +14,6 @@ details { border-top: 1px solid var(--line); padding: 6px 0 } summary { cursor: 
 #label { position: fixed; pointer-events: none; transform: translate(14px, -50%); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px } #label small { color: var(--dim); display: block }
 #credit { position: fixed; right: 12px; bottom: 8px; margin: 0; font-size: 11px; color: var(--dim); max-width: 46vw; text-align: right }
 @media (max-width: 640px) { #panel { top: auto; width: 100%; height: 42vh; border-right: 0; border-top: 1px solid var(--line) } #credit { bottom: auto; top: 6px } }
-.strength { margin-bottom: 10px } .strength input { width: 190px }
+#cam { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover } [hidden] { display: none !important }
+.tuner { margin-bottom: 12px } .seg.wrap { flex-wrap: wrap; margin: 8px 0 } .seg.wrap button { flex: 1 0 45% } .warn { color: #ffb86b; margin: 0 0 10px }
+.tune { display: grid; grid-template-columns: 1fr auto; padding: 5px 0 } .tune input[type=range] { grid-column: 1 / -1; width: 100%; margin: 3px 0 } .tune small { grid-column: 1 / -1; color: var(--dim) } .tune output { color: var(--dim); font-variant-numeric: tabular-nums }
