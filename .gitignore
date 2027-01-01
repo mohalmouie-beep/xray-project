@@ -1,0 +1,11 @@
+# Raw downloads and intermediates: never commit (BRIEF.md 9.3)
+raw/
+work/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+# Laptop-only folders
+previous-xray/
+test-clip/
