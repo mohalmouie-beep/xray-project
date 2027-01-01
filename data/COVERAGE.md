@@ -4,7 +4,7 @@ Source: BodyParts3D 4.0, plus 52 face, scalp and chewing muscles and finer hand 
 
 | Region | skin | skeleton | muscles | vessels | brain | eyes |
 |---|---|---|---|---|---|---|
-| Head | 1 | 65 | 144 | 151 | 112 | 95 |
+| Head | 2 | 65 | 144 | 151 | 112 | 95 |
 | Left hand | 1 | 29 | 34 | 41 | - | - |
 | Right hand | 1 | 29 | 34 | 43 | - | - |
 
@@ -12,7 +12,7 @@ Source: BodyParts3D 4.0, plus 52 face, scalp and chewing muscles and finer hand 
 
 **Found:** frontal bone, occipital bone, parietal bone, temporal bone, sphenoid, ethmoid, maxilla, mandible, zygomatic bone, nasal bone, lacrimal bone, palatine bone, inferior nasal concha, vomer, hyoid, masseter, temporalis, medial pterygoid, lateral pterygoid, orbicularis oculi, orbicularis oris, frontalis, buccinator, zygomaticus major, internal carotid artery, middle cerebral artery, ophthalmic artery, superior rectus, superior oblique, optic nerve, cerebellum, corpus callosum, hippocampus, thalamus.
 
-**Missing from both releases:** external carotid, left facial artery, superficial temporal artery, maxillary artery, internal jugular vein, facial vein, sagittal sinus, falx, parotid, facial nerve, trigeminal, third secondary molar, malleus, cochlea, external ear.
+**Missing from both releases:** external carotid, left facial artery, superficial temporal artery, maxillary artery, internal jugular vein, facial vein, sagittal sinus, falx, parotid, facial nerve, trigeminal, third secondary molar, malleus, cochlea.
 
 ## Hand
 

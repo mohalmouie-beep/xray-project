@@ -1,0 +1,73 @@
+{
+ "size": [
+  245,
+  347,
+  331
+ ],
+ "voxel_mm": 0.75,
+ "first_voxel_centre_mm": [
+  -92.0,
+  -128.0,
+  -103.5
+ ],
+ "space": "same as the head models: x = body's left, y = up, z = front",
+ "volumes": {
+  "ct_vhm": {
+   "file": "ct_vhm.bin.gz",
+   "type": "uint8",
+   "label": "Reference scan: CT",
+   "source": "Visible Human Male",
+   "credit": "Courtesy of the U.S. National Library of Medicine",
+   "hu_knots": [
+    [
+     -1000,
+     -200,
+     200,
+     2000
+    ],
+    [
+     0,
+     40,
+     150,
+     255
+    ]
+   ]
+  },
+  "ct_ratiu": {
+   "file": "ct_ratiu.bin.gz",
+   "type": "uint8",
+   "label": "Reference scan: CT",
+   "source": "Additional Head Images (P. Ratiu)",
+   "credit": "Courtesy of the U.S. National Library of Medicine",
+   "hu_knots": [
+    [
+     -1000,
+     -200,
+     200,
+     2000
+    ],
+    [
+     0,
+     40,
+     150,
+     255
+    ]
+   ]
+  },
+  "mri_t2": {
+   "file": "mri_t2.bin.gz",
+   "type": "uint8",
+   "label": "Reference scan: MRI T2",
+   "source": "Additional Head Images (P. Ratiu)",
+   "credit": "Courtesy of the U.S. National Library of Medicine"
+  },
+  "labels": {
+   "file": "labels.bin.gz",
+   "type": "uint16",
+   "label": "Anatomy",
+   "outside": 65535,
+   "soft_tissue": 65534,
+   "values": "index into parts.json"
+  }
+ }
+}
